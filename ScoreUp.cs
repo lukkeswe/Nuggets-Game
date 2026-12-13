@@ -57,26 +57,31 @@ public class ScoreUp : MonoBehaviour
         Image nugget = Instantiate(nuggetPrefab, canvas);
         RectTransform rect = nugget.rectTransform;
 
+        // Nugget size
+        float nuggetSize = 48f; // Size of the nugget in pixels
+
         // Position the nugget in the upper-right corner.
         rect.anchorMin = new Vector2(1f, 1f);
         rect.anchorMax = new Vector2(1f, 1f);
         rect.pivot = new Vector2(1f, 1f);
 
         // Configure the nugget's size.
-        rect.sizeDelta = new Vector2(48f, 48f);
+        rect.sizeDelta = new Vector2(nuggetSize, nuggetSize);
 
         // Stack nuggets in a row
         int index = canvas.childCount - 1; // Get the index of the newly spawned nugget
-        int columns = 5; // Number of nuggets per row
-        float spacing = 1f; // Space between nuggets
+        float spacing = -48f; // Space between nuggets
 
-        int column = index % columns;
-        int row = index / columns;
+        int column = index;
+        int row = 0;
 
         rect.anchoredPosition = new Vector2(
-            -20f - column * (48f + spacing),
-            -20f - row * (48f + spacing)
+            -200f + index * (nuggetSize + spacing),
+            -100f
         );
+
+        float rotationAngle = -15f - (index * 25f);
+        rect.localEulerAngles = new Vector3(0f, 0f, rotationAngle);
 
         //StartCoroutine(AnimateNugget(nugget));
     }
